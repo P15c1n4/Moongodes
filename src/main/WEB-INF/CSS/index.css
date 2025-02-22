@@ -1,0 +1,408 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap');
+
+*{
+    margin: 0;
+    border: 0;
+    padding: 0;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1em;
+    /*background-color: #b4b4b4;*/
+    background-image: url("../static/img/backGround8.jpg");
+    background-attachment: fixed;
+    background-repeat: round;
+}
+
+/* utils */
+.botao1{
+    width: 185px;
+    text-decoration: none;
+    background-color: #66bbff;
+    padding: 5px 10px 5px 10px;
+    color: #fff;
+    font-size: 1.3em;
+    font-weight: 700;
+    border-radius: 5px;
+    border: 0;
+    cursor: pointer;
+    margin: 0px 10px 20px 10px;
+}
+
+/* FLEX BOX DIVs*/
+
+/* MainDiv */
+.flexMainDiv{
+    display: flex;
+    flex-direction: column;
+}
+
+/* MainDivUp */
+.flexMainDivUp{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+/* MainDivDown */
+.flexMainDivDown{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+/* mainDivDownRightData */
+.flexMainDivDownRightData{
+    display: flex;
+    flex-direction: column;
+}
+
+/* MainDivDownLeft */
+.flexMainDivDownLeft{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/*DataTitleDiv*/
+.flexDataTitleDiv{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+/*DataInfoDiv*/
+.flexDataInfoDiv{
+    display: flex;
+    flex-direction: row;
+}
+
+/*flexDataInfo*/
+.flexDataInfo{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+}
+
+
+/* DIVs IDs*/
+/*mainDiv*/
+/*#mainDiv h1{
+    width: 350px;
+    margin-left: 850px;
+    margin-bottom: -80px;
+    padding-top: 20px;
+    font-size: 3em;
+    letter-spacing: 7px;
+    color: #FFF;
+    -webkit-text-stroke: 1px #000000;
+    background: linear-gradient(0deg,#FFF 0%, #66BBFF 75%);
+    background-clip: border-box;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}*/
+
+/* mainDivUp */
+#mainDivUp{
+    /*background-color: #FF0000*/
+    height: 150px;
+    width: 1360px;
+    position: relative;
+}
+#mainDivUp a{
+    height: 155px;
+    width: 210px;
+}
+#logo{
+    width: 200px;
+    height: 220px;
+    padding-left: 6px;
+    padding-right: 5px;
+    z-index: 10;
+    margin-bottom: -70px;
+    animation: spawn 3s ease-in-out;
+
+}
+#mainDivUp input{
+    width: 680px;
+    height: 32px;
+    padding-left: 5px;
+    border-radius: 10px;
+    margin-left: 0px;
+    margin-bottom: 10px;
+    outline: none;
+    font-size: 1.3em;
+    color: #888;
+    border: 3px solid #555;
+    text-align:left;padding-left:10px;
+
+}
+#lupeIcon {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #555;
+    background-color: #fff;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+#animationText{
+    font-size: 1.3em;
+    margin-bottom: 15px;
+    margin-left: -675px;
+    width: 675px;
+    pointer-events: none;
+}
+#animationText span{
+    position: relative;
+}
+#animationText span::before{
+    content: "";
+    color: #888;
+    margin-left: -10px;
+    animation: names 15s infinite;
+}
+#animationText span::after{
+    content: "";
+    position: absolute;
+    height: 100%;
+    border-left: 1px solid #888;
+    right: -2px;
+    animation: cursor 0.9s infinite, keySpawnStep 15s steps(15) infinite;
+    width: calc(100% + 10px);
+    background-color: #FFF;
+}
+
+
+/*mainDivDownLeft*/
+#mainDivDownLeft{
+    padding-top: 80px;
+    width: 205px;
+    height: 480px;
+    /*background-color: #FF00FF*/
+}
+
+/*MainDivDownRight*/
+#mainDivDownRight{
+    width: 1180PX;
+    /*background-color: #442288;*/
+}
+
+/*mainDivDownRightData*/
+#mainDivDownRightData{
+    margin-bottom: 20px;
+    padding-right: 10px;
+}
+
+/*dataTitleDiv*/
+#dataTitleDiv{
+    width: 725px;
+    border: 1px solid #333;
+    margin: 10px 0px 0px 10px;
+    /*background: linear-gradient(90deg, #8f7AbdC0, #ffb1e3C0);*/
+    background: linear-gradient(180deg, #3055da, #9891e6);
+    border-radius: 25px;
+}
+#dataTitleDiv P{
+    font-weight: 700;
+}
+
+/* dataUserInfo */
+.dataUserInfoAnimation{
+    height: 80px;
+    overflow: hidden;
+    animation: long 2s ease-in-out;
+}
+.dataUserInfo{
+    width: 725px;
+    height: 55px;
+    backdrop-filter: blur(10px);
+    border: 3px solid #555;
+    border-radius: 10px;
+    box-shadow: 0px 0px 3px 3px rgba(255, 255, 255, 0.6);
+    margin: 10px 0px 0px 10px;
+    /*background-color: #FFF;*/
+}
+.dataUserInfo img{
+    width: 45px;
+    height: 45px;
+    background-color: #000;
+    border: 3px solid #555;
+    border-radius: 25px;
+}
+
+/*dataDgInfo*/
+.dataDgInfo{
+    width: 400px;
+    height: 55px;
+    margin: 10px 0px 0px 10px;
+    backdrop-filter: blur(10px);
+    border: 3px solid #555;
+    border-radius: 10px;
+    box-shadow: 0px 0px 3px 3px rgba(255, 255, 255, 0.6);
+    /*background-color: #FFF;*/
+}
+.dataDgInfo img{
+    width: 45px;
+    height: 45px;
+    background-color: #000;
+    border: 3px solid #555;
+    border-radius: 10px;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+.dataInfoLongP{
+    font-weight: 700;
+    width: 150px;
+    height: 20px;
+    text-align: center;
+    /*background-color: #FFFFA0;*/
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+.dataInfoSmallP{
+    font-weight: 700;
+    width: 45px;
+    height: 20px;
+    text-align: center;
+    /*background-color: #FFFFA0;*/
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* dataDgRun */
+#dataDgRun img{
+    width: 65px;
+    height: 65px;
+    border: 5px solid #555;
+    border-radius: 15px;
+}
+#dataDgRun p{
+    font-size: 1.3em;
+}
+
+#dataDgRun{
+    width: 405px;
+}
+
+
+
+/*CSS ACTION*/
+.flexDataInfoDiv:hover .dataUserInfo,
+.flexDataInfoDiv:hover .dataDgInfo {
+    box-shadow: 0px 0px 3px 5px rgba(255, 255, 255, 1);
+}
+
+.flexDataInfoDiv:hover .dataInfoLongP,
+.flexDataInfoDiv:hover .dataInfoSmallP {
+    color: #FFF;
+}
+
+.flexDataInfoDiv:hover .dataUserInfo img {
+    border: 3px solid #66BBFF;
+    box-shadow: 0px 0px 3px 4px rgba(102, 107, 255, 1);
+}
+
+.flexDataInfoDiv:hover .dataDgInfo img {
+    border: 3px solid #F00;
+    box-shadow: 0px 0px 2px 2px rgba(255, 0, 0, 0.5);
+}
+
+/*#mainDivUp input:focus + div {
+    opacity: 0;
+}*/
+
+/*CSS ANIMATION*/
+@keyframes long {
+    0% {
+        width: 80px;
+    }
+    100% {
+        width: 100%;
+    }
+}
+@keyframes spawn {
+    0% {
+        opacity: 0.8;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/*InputNamesPressKeyAnimation*/
+@keyframes names {
+    0%, 20%{
+        content: "Ceguinho";
+    }
+    21%, 40%{
+        content: "Puffinho";
+    }
+    41%, 60%{
+        content: "DOWNLOAD";
+    }
+    61%, 80%{
+        content: "Gigachad";
+    }
+    81%, 100%{
+        content: "Maway";
+    }
+}
+
+@keyframes cursor {
+    0%{
+        border-left: 2px solid transparent;
+    }
+
+}
+
+@keyframes keySpawnStep{
+    10%, 15%, 30%, 35%, 50%, 55%, 70%, 75%, 90%, 95%{
+        width: 0px;
+    }
+    5%, 20%, 25%,40%, 45%, 60%, 65%,80%, 85%{
+        width: calc(100% + 10px);
+    }
+
+}
+
+#logoEye{
+    margin-bottom: 57px;
+    margin-left: 124px;
+    position: absolute;
+
+}
+#logoEye2{
+    margin-bottom: 57px;
+    margin-left: 65px;
+    position: absolute;
+}
+
+.logoEyeDiv {
+    width: 25px;
+    height: 15px;
+    border-radius: 50% 70% 50% 50%;
+    /*border: 2px solid black;*/
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logoEyeDivInner {
+    width: 5px;
+    height: 5px;
+    background-color: red;
+    border-radius: 50%;
+    position: absolute;
+    transition: 0.1s linear;
+}

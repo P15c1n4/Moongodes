@@ -1,0 +1,449 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap');
+
+*{
+    margin: 0;
+    border: 0;
+    padding: 0;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1em;
+    /*background-color: #b4b4b4;*/
+    /*background-image: url("../static/img/backGround.jpg");*/
+    background-image: url("../static/img/backGroun4.jpg");
+    background-attachment: fixed;
+    background-repeat: round;
+}
+body p{
+
+}
+
+/* utils */
+.botao1{
+    width: 185px;
+    text-decoration: none;
+    background-color: #66bbff;
+    padding: 5px 10px 5px 10px;
+    color: #FFF;
+    font-size: 1.3em;
+    font-weight: 700;
+    border-radius: 5px;
+    border: 0;
+    cursor: pointer;
+    margin: 0px 10px 20px 10px;
+}
+
+
+/* FLEX BOX DIVs*/
+/*mainDiv*/
+.flexMainDiv{
+    display: flex;
+    flex-direction: column;
+}
+
+/*divInnerUp*/
+.flexDivInnerUp{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+/*divInnerUpName*/
+.flexDivInnerUpName{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+/*divInnerDown*/
+.flexDivInnerDown{
+    display: flex;
+    flex-direction: row;
+}
+
+/*divInnerDownLeft*/
+.flexDivInnerDownLeft{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/*divInnerDownRight*/
+.flexDivInnerDownRight{
+    display: flex;
+    flex-direction: row;
+}
+
+/*divInnerDownRightOne*/
+.flexDivInnerDownRightOne{
+    display: flex;
+    flex-direction: column;
+}
+
+/*oneTile*/
+.flexOneTile{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+/*OneUserData*/
+.flexOneUserData{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    align-content: center;
+    justify-content: space-around;
+}
+
+/*oneBuffData*/
+.flexOneBuffData{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content:space-evenly;
+    flex-wrap: wrap;
+}
+
+/*oneBuffDataItem*/
+.flexOneBuffDataItem{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/*divInnerDownRightTwo*/
+.flexDivInnerDownRightTwo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+
+/*twoEnrageBallInner*/
+.flexTwoEnrageBallInner{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/*twoBuff*/
+.flexTwoBuff{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content:space-evenly;
+    flex-wrap: wrap;
+}
+
+/*twoBuffInfo*/
+.flexTwoBuffInfo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+
+
+
+/* DIVs IDs*/
+/*divInnerUp*/
+#divInnerUp{
+    /*background-color: #0FFFF0;*/
+    height: 150px;
+    width: 1650px;
+    font-weight: 700;
+    font-size: 2.5em;
+}
+#divInnerUp a{
+    height: 155px;
+    width: 210px;
+}
+#logo{
+    width: 200px;
+    height: 220px;
+    padding-left: 6px;
+    padding-right: 5px;
+    z-index: 10;
+    margin-bottom: -70px;
+    animation: spawn 3s ease-in-out;
+
+}
+#divInnerUp p{
+    color: #FFF;
+}
+
+/*divInnerUpName*/
+#divInnerUpName{
+    /*background-color: #00FF00;*/
+    height: 50px;
+    width: 700px;
+    padding-bottom: 7px;
+    margin-left: 20px;
+    border-bottom: 3px solid #FFF;
+}
+#divInnerUpName img{
+    width: 40px;
+    height: 40px;
+    /*background-color: #000;*/
+    border: 3px solid #555;
+    border-radius: 10px;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+#dgName{
+    margin-left: 5px;
+    width: 650px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+
+}
+#runData{
+    margin-left: 245px;
+    border: 3px solid #FFF;
+    border-radius: 15px;
+    padding: 0px 10px;
+}
+
+/*divInnerDown*/
+#divInnerDown{
+ /*background-color: #FF00FF;*/
+}
+
+/*divInnerDownLeft*/
+#divInnerDownLeft{
+    /*background-color: #4422A4;*/
+    padding-top: 80px;
+    /*border-right: 5px solid #555;*/
+/*    backdrop-filter: blur(10px);*/
+    width: 205px;
+}
+
+/*divInnerDownRight*/
+#divInnerDownRight{
+    width: 750px;
+}
+
+/*divInnerDownRightOne*/
+#divInnerDownRightOne{
+    /*background-color: #b4b4b4;*/
+    width: 750px;
+    padding: 15px;
+}
+
+/*oneTile*/
+#oneTile{
+    /*background-color: #8875A2;*/
+    margin: 0px 0px 0px 10px;
+    width: 700px;
+    background: linear-gradient(180deg, #3055da, #9891e6);
+    /*background: linear-gradient(180deg, #4593D2, #C4A6FB);*/
+    /*background: linear-gradient(90deg, #ff3366, #ffcc33);*/
+    border-radius: 25px;
+    border: 1px solid #333;
+}
+#oneTile p{
+    font-weight: 700;
+    width: 100px;
+
+}
+/*oneUserData*/
+#oneUserData{
+    width: 700px;
+    height: 55px;
+    backdrop-filter: blur(20px);
+    /*border: 3px solid #555;*/
+    border-radius: 15px;
+    padding: 8px 0px;
+    margin: 10px 0px 0px 10px;
+    box-shadow: 0px 0px 8px 4px rgba(255, 255, 255, 1);
+}
+#oneUserData div{
+    width: 100px;
+}
+#oneUserData img{
+    width: 45px;
+    height: 45px;
+    background-color: #000;
+    /*border: 3px solid #555;*/
+    border-radius: 25px;
+    margin-top: 5px;
+    border: 3px solid #66bbff;
+    box-shadow: 0px 0px 3px 4px rgba(102, 107, 255, 1);
+}
+#oneUserData p{
+    font-weight: 700;
+    width: 100px;
+    margin-left: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    color: #FFF;
+}
+
+
+/*oneBuffData*/
+#oneBuffData{
+    /*background-color: #2645AA;*/
+    margin: 10px 0px 0px 10px;
+    width: 700px;
+    /*border: 3px solid #FFF;*/
+    border-radius: 15px;
+    box-shadow: 0px 0px 8px 4px rgba(255, 255, 255, 1);
+    backdrop-filter: blur(20px);
+    background: linear-gradient(100deg, #5555554D, #8888884D);
+}
+#oneBuffData img{
+    width: 40px;
+    height: 40px;
+    background-color: #000;
+    border: 3px solid #555;
+    border-radius: 10px;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+#oneBuffData p{
+    font-weight: 700;
+    color: #DDD;
+}
+
+/*oneBuffDataItem*/
+.oneBuffDataItem{
+    /*background-color: #FFAEAE;*/
+    margin-top: 10px;
+}
+
+
+/*divInnerDownRightTwo*/
+#divInnerDownRightTwo{
+    /*background-color: #24FF64;*/
+    width: 680px;
+    border-radius: 15px 15px 0px 0px;
+    backdrop-filter: blur(10px);
+    margin: 15px;
+    border: 2px solid #b00;
+    box-shadow: 0px 0px 5px 5px rgba(255, 0, 0, 1);
+}
+#divInnerDownRightTwo P{
+    font-weight: 700;
+    font-size: 1.5em;
+}
+
+/*twoEnrageText*/
+#twoEnrageText{
+    color: #FFF;
+}
+
+/*twoEnrageBallOut*/
+#twoEnrageBallOut{
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin-top: 20px;
+    background: conic-gradient(#542C4F 0% 0%, #222338 0% 100%);
+    border: 5px solid #222;
+    border-radius: 50%;
+
+    animation: graphic 1s ease-out forwards;
+}
+
+/*twoEnrageBallInner*/
+#twoEnrageBallInner{
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background-color: translate;
+    border: 5px solid #222;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    animation: graphicInnerColor 1s linear forwards;
+}
+#twoEnrageBallInner img{
+    width: 60px;
+    height: 60px;
+}
+#twoEnrageBallInner p{
+    font-weight: 700;
+    font-size: 1.5em;
+    color: #000;
+}
+
+/*twoBuff*/
+#twoBuff{
+    width: 670px;
+    margin-top: 30px;
+    padding-top: 10px;
+    backdrop-filter: blur(50px);
+    border: 2px solid #b00;
+    box-shadow: 0px 0px 5px 5px rgba(255, 0, 0, 1);
+    background: linear-gradient(100deg,  #5555554d, #8888884d);
+}
+#twoBuff{
+    font-weight: 700;
+    color: #CCC;
+}
+
+.twoBuffInfo img{
+    width: 40px;
+    height: 40px;
+    background-color: #000;
+    border: 3px solid #555;
+    border-radius: 10px;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+.twoBuffInfo p{
+    color: #CCC;
+}
+
+/*CSS ANIMATION*/
+/*Animation graphic on JS*/
+
+
+
+#logoEye{
+    margin-bottom: 57px;
+    margin-left: 124px;
+    position: absolute;
+
+}
+#logoEye2{
+    margin-bottom: 57px;
+    margin-left: 65px;
+    position: absolute;
+}
+
+.logoEyeDiv {
+    width: 25px;
+    height: 15px;
+    border-radius: 50% 70% 50% 50%;
+    /*border: 2px solid black;*/
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logoEyeDivInner {
+    width: 5px;
+    height: 5px;
+    background-color: red;
+    border-radius: 50%;
+    position: absolute;
+    transition: 0.1s linear;
+}
