@@ -20,20 +20,21 @@ import java.io.IOException;
 public class SecurityFilter extends OncePerRequestFilter {
 
     @Autowired
-    TokenService tokenService;
+    private TokenService tokenService;
     @Autowired
-    UserRepository userRepository;
+    private UserRepository userRepository;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         var token = this.recoverToken(request);
         if(token != null){
             var userName = tokenService.validateToken(token);
-            UserDetails userEntity = userRepository.findByUserName(userName);
+            UserDetails userDetails = userRepository.findByUserName(userName);
 
-
-            var authentication = new UsernamePasswordAuthenticationToken(userEntity, null, userEntity.getAuthorities());
-            SecurityContextHolder.getContext().setAuthentication(authentication);
+            if(userDetails != null) {
+                var authentication = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+                SecurityContextHolder.getContext().setAuthentication(authentication);
+            }
         }
 
         filterChain.doFilter(request, response);

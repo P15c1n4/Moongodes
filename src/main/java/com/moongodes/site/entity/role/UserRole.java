@@ -1,4 +1,4 @@
-package com.moongodes.site.entity;
+package com.moongodes.site.entity.role;
 
 public enum UserRole {
     ADMIN,

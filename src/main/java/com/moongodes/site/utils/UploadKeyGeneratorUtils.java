@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 import java.util.Random;
 
 @Service
-public class UploadKeyGenerator {
+public class UploadKeyGeneratorUtils {
     Random random = new Random();
 
     int keySize = 8;

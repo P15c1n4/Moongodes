@@ -1,6 +1,7 @@
 package com.moongodes.site.entity;
 
 
+import com.moongodes.site.entity.role.UserRole;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -18,32 +19,28 @@ import java.util.UUID;
 public class UserEntity implements UserDetails {
 
     @Id
-    @Column(name = "userId")
+    @Column(name = "user_id")
     private UUID userId;
 
-    @Column(name = "userName")
+    @Column(name = "name")
     private String userName;
 
-    @Column(name = "uploadKey")
+    @Column(name = "upload_key")
     private String uploadKey;
 
-    @Column(name = "pass")
+    @Column(name = "password")
     private String password;
-
-    @Column(name = "active")
-    private boolean active;
 
     @Column(name = "role")
     private UserRole role;
 
     public UserEntity(){}
 
-    public UserEntity(UUID userId, String userName, String uploadKey, String password, boolean active, UserRole role){
+    public UserEntity(UUID userId, String userName, String uploadKey, String password, UserRole role){
         this.userId = userId;
         this.userName = userName;
         this.uploadKey = uploadKey;
         this.password = password;
-        this.active = active;
         this.role = role;
     }
 
@@ -55,8 +52,8 @@ public class UserEntity implements UserDetails {
         this.userId = userId;
     }
 
-    public void setUserName(String userName) {
-        this.userName = userName;
+    public void setName(String name) {
+        this.userName = name;
     }
 
     public String getUploadKey() {
@@ -83,14 +80,6 @@ public class UserEntity implements UserDetails {
         this.password = password;
     }
 
-    public boolean isActive() {
-        return active;
-    }
-
-    public void setActive(boolean active) {
-        this.active = active;
-    }
-
     @Override
     public String getUsername() {
         return userName;
@@ -109,11 +98,6 @@ public class UserEntity implements UserDetails {
                     new SimpleGrantedAuthority("ROLE_USER"));
         }
         return List.of(new SimpleGrantedAuthority("ROLE_USER"));
-    }
-
-    @Override
-    public String toString(){
-        return String.format("ID: %s\nUserName: %s\nUploadKey: %s\nPassword: %s",getUserId(),getUsername(),getUploadKey(),getPassword());
     }
 
 }

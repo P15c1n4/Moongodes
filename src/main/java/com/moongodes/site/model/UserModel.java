@@ -1,5 +1,7 @@
 package com.moongodes.site.model;
 
+import com.moongodes.site.entity.role.UserRole;
+
 import java.util.UUID;
 
 public class UserModel {
@@ -8,13 +10,14 @@ public class UserModel {
     private String userName;
     private String uploadKey;
     private String pass;
+    private UserRole role;
 
-
-    public UserModel(UUID userId, String userName, String uploadKey, String pass){
+    public UserModel(UUID userId, String userName, String uploadKey, String pass, UserRole role){
         this.userId = userId;
         this.userName = userName;
         this.uploadKey = uploadKey;
         this.pass = pass;
+        this.role = role;
     }
 
     public UUID getUserId() {
@@ -49,6 +52,11 @@ public class UserModel {
         this.pass = pass;
     }
 
+    public UserRole getRole() {
+        return role;
+    }
 
-
+    public void setRole(UserRole role) {
+        this.role = role;
+    }
 }

@@ -1,6 +1,6 @@
 package com.moongodes.site.dtos;
 
-import com.moongodes.site.entity.UserRole;
+import com.moongodes.site.entity.role.UserRole;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
@@ -14,7 +14,6 @@ public record CreateAccountDto(
         @NotNull(message = "Invalid password")
         @Size(min = 8)
         String password,
-        boolean active,
         UserRole role) {
 
 }

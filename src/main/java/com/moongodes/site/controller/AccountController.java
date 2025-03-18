@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/account")
+@RequestMapping("/api/v1/account")
 public class AccountController {
 
     @Autowired
@@ -33,39 +33,27 @@ public class AccountController {
 
 
     @PostMapping("/create")
-    public ResponseEntity createAcc(@Valid @RequestBody CreateAccountDto newAccount){
+    public ResponseEntity<String> createAcc(@Valid @RequestBody CreateAccountDto newAccount){
+        UserEntity userEntityChecked = createAccountService.validNewAccount(newAccount);
 
-        var accountChecked = createAccountService.validNewAccount(newAccount);
-        if(accountChecked == null) return ResponseEntity.badRequest().body("Request body could not be read properly.");
+        if(userEntityChecked == null) return ResponseEntity.badRequest().body("Request body could not be read properly.");
 
-        if (userRepository.findByUserName(accountChecked.getUsername()) != null)
-            return ResponseEntity.badRequest().body("User name already in use");
+        if (userRepository.findByUserName(userEntityChecked.getUsername()) != null)
+            return ResponseEntity.badRequest().body("Invalid user name.");
 
-        userRepository.save(accountChecked);
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+        userRepository.save(userEntityChecked);
+        return ResponseEntity.status(HttpStatus.CREATED).body("Success");
 
-
-/*        return createAccountService.validNewAccount(newAccount)
-                .map(validAccount -> {
-                    var userEntity = createAccountService.toEntity(validAccount);
-                    if(userRepository.findByUserName(userEntity.getUsername()) != null){
-                        ResponseEntity.badRequest().build();
-                    }
-                    userRepository.save(userEntity);
-                    return ResponseEntity.status(HttpStatus.CREATED).build();
-
-                })
-                .orElseGet(() -> ResponseEntity.badRequest().build());*/
     }
 
     @PostMapping("/login")
-    public ResponseEntity loginAcc(@RequestBody LoginAccountDto loginAccount){
+    public ResponseEntity<LoginResponseDTO> loginAcc(@RequestBody LoginAccountDto loginAccount){
         var authToken = new UsernamePasswordAuthenticationToken(loginAccount.userName(), loginAccount.password());
         var auth = this.authenticationManager.authenticate(authToken);
-
         var token = tokenService.createToken((UserEntity) auth.getPrincipal());
 
         return ResponseEntity.ok(new LoginResponseDTO(token));
+        
     }
 
 }

@@ -19,18 +19,19 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfigurations {
 
     @Autowired
-    SecurityFilter securityFilter;
+    private SecurityFilter securityFilter;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws  Exception{
         return httpSecurity
-                .csrf(csrf -> csrf.disable())
+                .csrf(csrf -> csrf.disable()) //REMOVER
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers(HttpMethod.POST, "/account/create").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/account/login").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/upload").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/upload/keygen").hasRole("CONFIRMED")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/account/create").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/account/login").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/upload/client").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/upload/runs").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/upload/keygen").hasRole("CONFIRMED")
                         .anyRequest().authenticated())
                 .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();

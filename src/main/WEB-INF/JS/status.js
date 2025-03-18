@@ -1,5 +1,5 @@
     function updateGraphics() {
-      let percent = 70
+      let percent = 45
 
       let color = '#FFF';
 
