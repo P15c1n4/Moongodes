@@ -1,22 +1,18 @@
 package com.moongodes.site.model.runUpload;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-
-import java.time.Instant;
 import java.time.LocalDateTime;
-import java.time.ZoneOffset;
 
-public class RunUploadSiteModel {
+public class RunSiteModel {
     private int run_duration;
     private LocalDateTime data_time;
-    private NpcStatisticsModel npc_statistics;
-    private CharacterStatisticsModel char_statistics;
+    private NpcModel npc_statistics;
+    private CharacterModel char_statistics;
 
-    public RunUploadSiteModel() {
+    public RunSiteModel() {
 
     }
 
-    public RunUploadSiteModel(int run_duration, LocalDateTime data_time, NpcStatisticsModel npc_statistics, CharacterStatisticsModel char_statistics) {
+    public RunSiteModel(int run_duration, LocalDateTime data_time, NpcModel npc_statistics, CharacterModel char_statistics) {
         this.run_duration = run_duration;
         this.data_time = data_time;
         this.npc_statistics = npc_statistics;
@@ -41,19 +37,19 @@ public class RunUploadSiteModel {
         this.data_time = data_time;
     }
 
-    public NpcStatisticsModel getNpc_statistics() {
+    public NpcModel getNpc_statistics() {
         return npc_statistics;
     }
 
-    public void setNpc_statistics(NpcStatisticsModel npc_statistics) {
+    public void setNpc_statistics(NpcModel npc_statistics) {
         this.npc_statistics = npc_statistics;
     }
 
-    public CharacterStatisticsModel getChar_statistics() {
+    public CharacterModel getChar_statistics() {
         return char_statistics;
     }
 
-    public void setChar_statistics(CharacterStatisticsModel char_statistics) {
+    public void setChar_statistics(CharacterModel char_statistics) {
         this.char_statistics = char_statistics;
     }
 }

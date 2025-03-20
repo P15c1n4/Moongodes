@@ -1,19 +1,27 @@
-package com.moongodes.site.service.upload;
+package com.moongodes.site.service.controller;
 
 import com.moongodes.site.entity.UserEntity;
+import com.moongodes.site.infra.CustomIllegalArgumentException;
 import com.moongodes.site.repository.UserRepository;
+import com.moongodes.site.security.service.TokenService;
 import com.moongodes.site.utils.Base64Utils;
 import com.moongodes.site.utils.UploadKeyGeneratorUtils;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 @Service
 public class UploadApiService {
+    @Autowired
+    private TokenService tokenService;
 
     @Autowired
     UserRepository userRepository;
+
     @Autowired
     UploadKeyGeneratorUtils uploadKeyGeneratorUtils;
+
     @Autowired
     private Base64Utils base64Utils;
 
@@ -35,6 +43,20 @@ public class UploadApiService {
 
     private String base64toJsonString(String base64){
         return base64Utils.decodeBase64(base64);
+    }
+
+    //KEYGEN
+    public void keygenProcess(HttpServletRequest request){
+        String userToken = tokenService.recoverToken(request);
+        String login = tokenService.validateToken(userToken);
+        UserEntity userEntity = userRepository.findByLogin(login);
+
+        if(userEntity == null) {
+            throw new CustomIllegalArgumentException("User not Found.", HttpStatus.BAD_REQUEST);
+        }
+
+        createNewUploadKey(userEntity);
+        userRepository.save(userEntity);
     }
 
 }

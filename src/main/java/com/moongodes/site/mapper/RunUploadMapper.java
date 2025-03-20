@@ -1,11 +1,13 @@
 package com.moongodes.site.mapper;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.moongodes.site.entity.UserEntity;
-import com.moongodes.site.entity.runUpload.*;
+import com.moongodes.site.entity.runUpload.BuffsEntity;
+import com.moongodes.site.entity.runUpload.CharacterEntity;
+import com.moongodes.site.entity.runUpload.NpcEntity;
+import com.moongodes.site.entity.runUpload.RunsEntity;
 import com.moongodes.site.model.runUpload.*;
 import com.moongodes.site.repository.UserRepository;
+import com.moongodes.site.service.mapper.RunMapperService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,112 +18,95 @@ public class RunUploadMapper {
 
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private RunMapperService runMapperService;
 
-    public RunUploadEntity toEntity(RunUploadGameModel runUploadGameModel, UserEntity userEntity){
+    public RunsEntity toRunsEntity(RunGameModel runGameModel, UserEntity userEntity){
 
-        NpcEntity npcEntity = parseToNpcEntity(runUploadGameModel.getNpc_statistics());
-        NpcBuffsEntity npcBuffsEntity = parseToNpcBuffsEntity(runUploadGameModel.getNpc_statistics() , npcEntity);
+        CharacterEntity characterEntity = toCharacterEntity(runGameModel.getChar_statistics(), userEntity);
+        NpcEntity npcEntity = toNpcEntity(runGameModel.getNpc_statistics());
 
-        CharEntity charEntity = parseToCharEntity(runUploadGameModel.getChar_statistics(), userEntity);
-        CharBuffsEntity CharBuffsEntity = parseToCharBuffsEntity(runUploadGameModel.getChar_statistics(), charEntity);
-
-        return new RunUploadEntity(
-                runUploadGameModel.getData_time(),
-                charEntity,
-                CharBuffsEntity,
-                npcEntity,
-                npcBuffsEntity,
-                runUploadGameModel.getNpc_statistics().getEnrage_time(),
-                runUploadGameModel.getRun_duration()
+        return new RunsEntity(
+                runGameModel.getUpload_key(),
+                runGameModel.getRun_duration(),
+                characterEntity,
+                npcEntity
         );
     }
 
-    public RunUploadSiteModel toModel(RunUploadEntity runUploadEntity){
+    public RunSiteModel toRunSiteModel(RunsEntity runsEntity){
 
-        CharacterStatisticsModel characterStatisticsModel = new CharacterStatisticsModel();
-        NpcStatisticsModel npcStatisticsModel = new NpcStatisticsModel();
-        List<BuffModel> charBuffModel;
-        List<BuffModel> npcBuffModel;
-        String charBuffString = runUploadEntity.getCharBuffId().getBuffsList();
-        String npcBuffString = runUploadEntity.getNpcBuffId().getBuffsList();
+        NpcModel npcModel = toNpcModel(runsEntity.getNpcEntity());
+        CharacterModel characterModel = tocharacterModel(runsEntity.getCharacterEntity());
 
-        var mapper = new ObjectMapper();
+        return new RunSiteModel(
+                runsEntity.getRunDuration(),
+                runsEntity.getDataTime(),
+                npcModel,
+                characterModel
+        );
 
-        try{
-            charBuffModel = mapper.readValue(charBuffString, mapper.getTypeFactory().constructCollectionType(List.class, BuffModel.class));
-            npcBuffModel = mapper.readValue(npcBuffString, mapper.getTypeFactory().constructCollectionType(List.class, BuffModel.class));
+    }
 
-        } catch (JsonProcessingException e) {
-            //throw new CustomJsonProcessingException("Error while trying to process the request.", HttpStatus.INTERNAL_SERVER_ERROR);
-            throw new RuntimeException("Error can't convert DB RunUploadEntity return to model.\n", e);
-        }
+    private CharacterModel tocharacterModel(CharacterEntity characterEntity){
+        List<BuffModel> buffs = runMapperService.toBuffModelList(characterEntity.getBuffs().getBuffList());
 
-        characterStatisticsModel.setClass_id(runUploadEntity.getCharacterId().getCharacterClass());
-        characterStatisticsModel.setName(runUploadEntity.getCharacterId().getName());
-        characterStatisticsModel.setDamage_ps(0);
-        characterStatisticsModel.setDamage_percent(0);
-        characterStatisticsModel.setCritical_percent(0);
-        characterStatisticsModel.setDamage_total(0);
-
-
-        npcStatisticsModel.setNpc_game_id(runUploadEntity.getNpcId().getNpcGameId());
-        npcStatisticsModel.setName(runUploadEntity.getNpcId().getNpcName());
-        npcStatisticsModel.setEnrage_time(0);
-
-        characterStatisticsModel.setChar_buffs(charBuffModel);
-        npcStatisticsModel.setNpc_buffs(npcBuffModel);
-
-
-        return new RunUploadSiteModel(
-                runUploadEntity.getRunDuration(),
-                runUploadEntity.getDataTime(),
-                npcStatisticsModel,
-                characterStatisticsModel
+        return new CharacterModel(
+                characterEntity.getName(),
+                characterEntity.getCharacterClass(),
+                characterEntity.getDamagePS(),
+                characterEntity.getCriticalPercent(),
+                characterEntity.getDamageTotal(),
+                characterEntity.getDamagePercent(),
+                buffs
         );
     }
 
-    private NpcEntity parseToNpcEntity(NpcStatisticsModel npcStatisticsModel){
-            return new NpcEntity(
-                    npcStatisticsModel.getName(),
-                    npcStatisticsModel.getNpc_game_id()
-            );
+    private NpcModel toNpcModel(NpcEntity npcEntity){
+        List<BuffModel> buffs = runMapperService.toBuffModelList(npcEntity.getBuffs().getBuffList());
+
+        return new NpcModel(
+                npcEntity.getName(),
+                npcEntity.getNpcGameId(),
+                npcEntity.getEnrageTime(),
+                buffs
+        );
     }
 
-    private NpcBuffsEntity parseToNpcBuffsEntity(NpcStatisticsModel npcStatisticsModel, NpcEntity npcEntity){
-        String npcBuffList = toTextBuffList(npcStatisticsModel.getNpc_buffs());
 
-        return new NpcBuffsEntity(npcBuffList, npcEntity);
+    //TO ENTITY
+    private NpcEntity toNpcEntity(NpcModel npcModel){
+        return new NpcEntity(
+                npcModel.getName(),
+                npcModel.getNpc_game_id(),
+                npcModel.getEnrage_time(),
+                toBuffsEntity(npcModel)
+        );
     }
 
-    private CharEntity parseToCharEntity(CharacterStatisticsModel characterStatisticsModel, UserEntity userEntity){
-        String name = characterStatisticsModel.getName();
-        int characterClass = characterStatisticsModel.getClass_id();
+    private CharacterEntity toCharacterEntity(CharacterModel characterModel, UserEntity userEntity){
 
-        return new CharEntity(userEntity, name, characterClass);
+        return new CharacterEntity(
+                characterModel.getName(),
+                characterModel.getDamage_total(),
+                characterModel.getDamage_ps(),
+                characterModel.getDamage_percent(),
+                characterModel.getCritical_percent(),
+                characterModel.getClass_id(),
+                userEntity,
+                toBuffsEntity(characterModel)
+        );
     }
 
-    private CharBuffsEntity parseToCharBuffsEntity(CharacterStatisticsModel characterStatisticsModel, CharEntity charEntity){
-        String npcBuffList = toTextBuffList(characterStatisticsModel.getChar_buffs());
+    private BuffsEntity toBuffsEntity(CharacterModel characterModel){
+        String npcBuffList = runMapperService.toTextBuffList(characterModel.getChar_buffs());
 
-        return new CharBuffsEntity(npcBuffList, charEntity);
+        return new BuffsEntity(npcBuffList);
     }
 
-    private String toTextBuffList(List<BuffModel> buffModel){
-        var textBuffList = new StringBuilder();
-        textBuffList.append("[");
+    private BuffsEntity toBuffsEntity(NpcModel npcModel){
+        String npcBuffList = runMapperService.toTextBuffList(npcModel.getNpc_buffs());
 
-        for (int i = 0; i < buffModel.size(); i++){
-
-            textBuffList.append(buffModel.get(i).toString());
-
-            if(i != buffModel.size() - 1){
-                textBuffList.append(",");
-            }
-        }
-
-        textBuffList.append("]");
-
-        return textBuffList.toString();
-
+        return new BuffsEntity(npcBuffList);
     }
 }

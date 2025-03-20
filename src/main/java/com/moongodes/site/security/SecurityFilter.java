@@ -1,6 +1,5 @@
 package com.moongodes.site.security;
 
-import com.moongodes.site.entity.UserEntity;
 import com.moongodes.site.repository.UserRepository;
 import com.moongodes.site.security.service.TokenService;
 import jakarta.servlet.FilterChain;
@@ -28,8 +27,8 @@ public class SecurityFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         var token = this.recoverToken(request);
         if(token != null){
-            var userName = tokenService.validateToken(token);
-            UserDetails userDetails = userRepository.findByUserName(userName);
+            var login = tokenService.validateToken(token);
+            UserDetails userDetails = userRepository.findByLogin(login);
 
             if(userDetails != null) {
                 var authentication = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());

@@ -19,11 +19,11 @@ import java.util.UUID;
 public class UserEntity implements UserDetails {
 
     @Id
-    @Column(name = "user_id")
-    private UUID userId;
+    @Column(name = "id")
+    private UUID id;
 
-    @Column(name = "name")
-    private String userName;
+    @Column(name = "login")
+    private String login;
 
     @Column(name = "upload_key")
     private String uploadKey;
@@ -34,26 +34,32 @@ public class UserEntity implements UserDetails {
     @Column(name = "role")
     private UserRole role;
 
-    public UserEntity(){}
+    public UserEntity(){
+        this.id = UUID.randomUUID();
+    }
 
-    public UserEntity(UUID userId, String userName, String uploadKey, String password, UserRole role){
-        this.userId = userId;
-        this.userName = userName;
-        this.uploadKey = uploadKey;
+    public UserEntity(String login, String password, UserRole role){
+        this.id = UUID.randomUUID();
+        this.login = login;
+        this.uploadKey = null;
         this.password = password;
         this.role = role;
     }
 
-    public UUID getUserId() {
-        return userId;
+    public UUID getId() {
+        return id;
     }
 
-    public void setUserId(UUID userId) {
-        this.userId = userId;
+    public void setId(UUID id) {
+        this.id = id;
     }
 
-    public void setName(String name) {
-        this.userName = name;
+    public String getLogin() {
+        return login;
+    }
+
+    public void setLogin(String login) {
+        this.login = login;
     }
 
     public String getUploadKey() {
@@ -82,7 +88,7 @@ public class UserEntity implements UserDetails {
 
     @Override
     public String getUsername() {
-        return userName;
+        return login;
     }
 
     @Override

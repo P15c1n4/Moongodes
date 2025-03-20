@@ -27,11 +27,14 @@ public class SecurityConfigurations {
                 .csrf(csrf -> csrf.disable()) //REMOVER
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorize -> authorize
+                        .requestMatchers(HttpMethod.GET, "/").permitAll()
+                        .requestMatchers("/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/search/run/*").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/search/runs/*").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/upload/client").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/account/create").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/account/login").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/upload/client").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/api/v1/upload/runs").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/upload/keygen").hasRole("CONFIRMED")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/upload/keygen").hasRole("CONFIRMED")
                         .anyRequest().authenticated())
                 .addFilterBefore(securityFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();

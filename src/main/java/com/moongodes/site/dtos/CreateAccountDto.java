@@ -1,19 +1,20 @@
 package com.moongodes.site.dtos;
 
-import com.moongodes.site.entity.role.UserRole;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 
-import java.util.UUID;
 
 public record CreateAccountDto(
-        UUID userId,
+        @Pattern(regexp = "^[a-zA-Z0-9]*$", message = "Only letters and numbers are allowed as username.")
         @NotNull(message = "Invalid user name")
-        @Size(min = 4, max = 12)
-        String userName,
+        @NotBlank(message = "Invalid password")
+        @NotEmpty(message = "Invalid password")
+        @Size(min = 4, max = 12, message = "Invalid password")
+        String login,
+
+        @NotBlank(message = "Invalid password")
+        @NotEmpty(message = "Invalid password")
         @NotNull(message = "Invalid password")
-        @Size(min = 8)
-        String password,
-        UserRole role) {
+        @Size(min = 8, message = "Invalid password")
+        String password) {
 
 }

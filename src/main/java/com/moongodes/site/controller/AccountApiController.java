@@ -6,7 +6,7 @@ import com.moongodes.site.dtos.LoginResponseDTO;
 import com.moongodes.site.entity.UserEntity;
 import com.moongodes.site.repository.UserRepository;
 import com.moongodes.site.security.service.TokenService;
-import com.moongodes.site.service.CreateAccountService;
+import com.moongodes.site.service.controller.CreateAccountService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/v1/account")
-public class AccountController {
+public class AccountApiController {
 
     @Autowired
     private UserRepository userRepository;
@@ -33,17 +33,10 @@ public class AccountController {
 
 
     @PostMapping("/create")
-    public ResponseEntity<String> createAcc(@Valid @RequestBody CreateAccountDto newAccount){
-        UserEntity userEntityChecked = createAccountService.validNewAccount(newAccount);
+    public ResponseEntity<String> createAcc(@Valid @RequestBody CreateAccountDto createAccountDto){
+        createAccountService.createAccProcess(createAccountDto);
 
-        if(userEntityChecked == null) return ResponseEntity.badRequest().body("Request body could not be read properly.");
-
-        if (userRepository.findByUserName(userEntityChecked.getUsername()) != null)
-            return ResponseEntity.badRequest().body("Invalid user name.");
-
-        userRepository.save(userEntityChecked);
-        return ResponseEntity.status(HttpStatus.CREATED).body("Success");
-
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @PostMapping("/login")

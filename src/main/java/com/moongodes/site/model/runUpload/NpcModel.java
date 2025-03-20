@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
 
-public class NpcStatisticsModel {
+public class NpcModel {
     @JsonProperty("name")
     private String name;
     @JsonProperty("npc_game_id")
@@ -13,6 +13,16 @@ public class NpcStatisticsModel {
     private int enrage_time;
     @JsonProperty("npc_buffs")
     private List<BuffModel> npc_buffs;
+
+    public NpcModel() {
+    }
+
+    public NpcModel(String name, int npc_game_id, int enrage_time, List<BuffModel> npc_buffs) {
+        this.name = name;
+        this.npc_game_id = npc_game_id;
+        this.enrage_time = enrage_time;
+        this.npc_buffs = npc_buffs;
+    }
 
     public String getName() {
         return name;

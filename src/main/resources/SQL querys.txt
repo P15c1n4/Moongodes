@@ -1,0 +1,43 @@
+CREATE TABLE users (id BINARY(16) NOT NULL PRIMARY KEY,
+                    login VARCHAR(20) NOT NULL UNIQUE,
+                    `password` VARCHAR(60) NOT NULL,
+                    role VARCHAR(30) NOT NULL,
+                    upload_key varchar(8) UNIQUE
+                    )
+					
+CREATE TABLE buffs (id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                    buff_list TEXT NOT NULL DEFAULT ''
+					)
+
+CREATE TABLE characters (id BINARY(16) NOT NULL PRIMARY KEY, 
+                         class TINYINT NOT NULL, name VARCHAR(30) NOT NULL, 
+                         user_id BINARY(16) NOT NULL,
+                         damage_ps INT UNSIGNED NOT NULL DEFAULT 0,
+                         critical_percent TINYINT UNSIGNED NOT NULL DEFAULT 0,
+                         damage_total BIGINT NOT NULL DEFAULT 0,
+                         damage_percent TINYINT UNSIGNED NOT NULL DEFAULT 0,
+                         buffs_id int UNSIGNED NOT NULL UNIQUE,
+                         CONSTRAINT fk_characters_users FOREIGN KEY (user_id) REFERENCES users (id), 
+                         CONSTRAINT fk_characters_buffs FOREIGN KEY (buffs_id) REFERENCES buffs (id)
+						 ) 
+
+					
+CREATE TABLE npc (id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                  name VARCHAR(50) NOT NULL DEFAULT '',
+                  npc_game_id INT UNSIGNED NOT NULL DEFAULT 0,
+                  enrage_time INT UNSIGNED NOT NULL DEFAULT 0,
+                  buffs_id INT UNSIGNED NOT NULL UNIQUE,
+				  CONSTRAINT fk_npc_buffs FOREIGN KEY (buffs_id) REFERENCES buffs (id)
+                  )
+				  
+				  
+CREATE TABLE runs (id BINARY(16) NOT NULL PRIMARY KEY,
+                   character_id BINARY(16) NOT NULL UNIQUE,
+                   npc_id INT UNSIGNED NOT NULL UNIQUE,
+                   upload_key VARCHAR(8) NOT NULL,
+                   run_duration INT UNSIGNED NOT NULL DEFAULT 0,
+                   data_time DATETIME NOT NULL DEFAULT NOW(),
+                   
+                   CONSTRAINT fk_runs_character_id FOREIGN KEY (character_id) REFERENCES characters (id),
+                   CONSTRAINT fk_runs_npc_id FOREIGN KEY (npc_id) REFERENCES npc (id)
+                   )

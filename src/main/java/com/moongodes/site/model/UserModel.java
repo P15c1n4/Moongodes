@@ -7,14 +7,14 @@ import java.util.UUID;
 public class UserModel {
 
     private UUID userId;
-    private String userName;
+    private String login;
     private String uploadKey;
     private String pass;
     private UserRole role;
 
-    public UserModel(UUID userId, String userName, String uploadKey, String pass, UserRole role){
+    public UserModel(UUID userId, String login, String uploadKey, String pass, UserRole role){
         this.userId = userId;
-        this.userName = userName;
+        this.login = login;
         this.uploadKey = uploadKey;
         this.pass = pass;
         this.role = role;
@@ -28,12 +28,12 @@ public class UserModel {
         this.userId = userId;
     }
 
-    public String getUserName() {
-        return userName;
+    public String getLogin() {
+        return login;
     }
 
-    public void setUserName(String userName) {
-        this.userName = userName;
+    public void setLogin(String login) {
+        this.login = login;
     }
 
     public String getUploadKey() {

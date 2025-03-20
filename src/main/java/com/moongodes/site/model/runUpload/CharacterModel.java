@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
 
-public class CharacterStatisticsModel {
+public class CharacterModel {
     @JsonProperty("name")
     private String name;
     @JsonProperty("class_id")
@@ -19,6 +19,19 @@ public class CharacterStatisticsModel {
     private int damage_percent;
     @JsonProperty("char_buffs")
     private List<BuffModel> char_buffs;
+
+    public CharacterModel() {
+    }
+
+    public CharacterModel(String name, int class_id, int damage_ps, int critical_percent, long damage_total, int damage_percent, List<BuffModel> char_buffs) {
+        this.name = name;
+        this.class_id = class_id;
+        this.damage_ps = damage_ps;
+        this.critical_percent = critical_percent;
+        this.damage_total = damage_total;
+        this.damage_percent = damage_percent;
+        this.char_buffs = char_buffs;
+    }
 
     public String getName() {
         return name;

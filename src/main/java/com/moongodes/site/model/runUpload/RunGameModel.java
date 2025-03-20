@@ -6,7 +6,7 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 
-public class RunUploadGameModel {
+public class RunGameModel {
     @JsonProperty("upload_key")
     private String upload_key;
 
@@ -17,16 +17,16 @@ public class RunUploadGameModel {
     private long data_time;
 
     @JsonProperty("npc_statistics")
-    private NpcStatisticsModel npc_statistics;
+    private NpcModel npc_statistics;
 
     @JsonProperty("char_statistics")
-    private CharacterStatisticsModel char_statistics;
+    private CharacterModel char_statistics;
 
 
-    public RunUploadGameModel() {
+    public RunGameModel() {
     }
 
-    public RunUploadGameModel(int run_duration, long data_time, NpcStatisticsModel npc_statistics, CharacterStatisticsModel char_statistics) {
+    public RunGameModel(int run_duration, long data_time, NpcModel npc_statistics, CharacterModel char_statistics) {
         this.run_duration = run_duration;
         this.data_time = data_time;
         this.npc_statistics = npc_statistics;
@@ -58,19 +58,19 @@ public class RunUploadGameModel {
         this.data_time = data_time;
     }
 
-    public NpcStatisticsModel getNpc_statistics() {
+    public NpcModel getNpc_statistics() {
         return npc_statistics;
     }
 
-    public void setNpc_statistics(NpcStatisticsModel npc_statistics) {
+    public void setNpc_statistics(NpcModel npc_statistics) {
         this.npc_statistics = npc_statistics;
     }
 
-    public CharacterStatisticsModel getChar_statistics() {
+    public CharacterModel getChar_statistics() {
         return char_statistics;
     }
 
-    public void setChar_statistics(CharacterStatisticsModel char_statistics) {
+    public void setChar_statistics(CharacterModel char_statistics) {
         this.char_statistics = char_statistics;
     }
 }
