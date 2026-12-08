@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap');
+
+*{
+    margin: 0;
+    border: 0;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1em;
+    background-attachment: fixed;
+    background-repeat: round;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    #background-color: #a9acee;
+    background: linear-gradient(180deg, #66bbff, #DFDFDF);
+}
+
+/*==========================================================================
+UTILS
+==========================================================================*/
+.button {
+    cursor: pointer;
+    text-decoration: none;
+    height: 50px;
+    width: 120px;
+    padding: 10px 20px;
+    border: 2px solid #FFF;
+    border-radius: 25px;
+    color: #FFF;
+    font-size: 0.5em;
+    font-weight: 700;
+    background-color: rgba(0, 0, 0, 0.85);  
+    #background-color: rgb(102, 187, 255, 0.85);
+}
+
+.contentFlex {
+    display: flex;
+    flex-direction: column;
+    
+}
+
+#mainDiv {
+    width: 1200px;
+    height: 600px;
+    position: fixed;
+    background: linear-gradient(135deg,
+      rgba(255, 0, 0, 0.7),
+      rgba(255, 191, 0, 0.7),
+      rgba(0, 177, 255, 0.7),
+      rgba(167, 0, 255, 0.7)),
+      url('/IMG/PAGE-IMAGES/loginBg1.png');
+    background-size: 120%;
+    background-repeat: no-repeat;
+    background-position: center right;
+    box-shadow: 5px 5px 15px 1px #000;
+    border-radius: 15px;
+    animation: slideIn 1.7s ease-in-out forwards;
+}
+
+#contentDiv {
+    padding: 15px;
+    font-size: 2em;
+    width: 380px;
+    height: 430px;
+    margin-left: 700px;
+    margin-top: 75px;
+    color: #000;
+    position: relative;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 1px 1px 10px 1px #202020;
+    border: 1px solid #202020;
+    border-radius: 10px;
+}
+
+#titleP {
+    font-size: 2em;
+    font-weight: 700;
+    line-height: 70px
+}
+
+#subTitleP {
+    font-size: 0.9em;
+    font-weight: 700;
+    margin-top: 20px;
+}
+
+#contentDiv ul {
+    font-size: 0.9em;
+    margin-left: -13px;
+    margin-top: 10px;
+    list-style-type: circle;
+}
+
+#buttonsDiv{
+    margin-top: 25px;
+}
+
+/*==========================================================================
+ANIMATIONS
+==========================================================================*/
+@keyframes slideIn {
+    from {
+        left: 0%;
+        opacity: 0;
+    }
+    to {
+        left: 50%; 
+        opacity: 1;
+        transform: translateX(-50%);
+    }
+}

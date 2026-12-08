@@ -36,9 +36,6 @@ public class RunService {
     private RunsRepository runsRepository;
 
     @Autowired
-    private Base64Utils base64Utils;
-
-    @Autowired
     private RunUploadMapper runUploadMapper;
 
     @Autowired

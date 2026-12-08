@@ -40,6 +40,7 @@ public class RunUploadMapper {
         CharacterModel characterModel = tocharacterModel(runsEntity.getCharacterEntity());
 
         return new RunSiteModel(
+                runsEntity.getId(),
                 runsEntity.getRunDuration(),
                 runsEntity.getDataTime(),
                 npcModel,

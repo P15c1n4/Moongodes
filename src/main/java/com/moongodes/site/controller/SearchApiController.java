@@ -2,6 +2,7 @@ package com.moongodes.site.controller;
 
 import com.moongodes.site.model.runUpload.RunSiteModel;
 import com.moongodes.site.service.controller.SearchApiService;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,4 +30,9 @@ public class SearchApiController {
         return ResponseEntity.ok().body(searchApiService.recoveryRunsByPage(page));
     }
 
+    @GetMapping("/character")
+    public ResponseEntity<List<RunSiteModel>> recoveryCharacterRuns(@Valid @RequestParam("name") String name, @Valid @RequestParam("page") int page){
+
+        return ResponseEntity.ok().body(searchApiService.recoveryRunsByCharacterName(name, page));
+    }
 }

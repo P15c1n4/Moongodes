@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create account page">
+  <link rel="icon" type="image/x-icon" href="/IMG/PAGE-ICONS/favoriteIcon.png">
+  <link rel="stylesheet" href="/CSS/create_account.css">
+  <script src="/JS/utils.js"></script>
+  <script src="/JS/create_account.js"></script>
+</head>
+<body>
+<div id="mainDiv">
+  <div id="contentDiv" class="contentFlex">
+    <h2 id="titleH2">CREATE ACCOUNT</h2>
+    <input id="loginInput" class="input" type="text" name="loginInput" placeholder="Login (Alpha 4 ~ 12) "/>
+
+    <span id="loginSpan" class="badSpawn"></span>
+
+    <input id="passwordInput1"  class="input" type="password" name="passwordInput" placeholder="Password (8+)"/>
+
+    <span id="passwordSpan1" class="badSpawn"></span>
+
+    <input id="passwordInput2"  class="input" type="password" name="passwordInput" placeholder="Repeat password (8+)"/>
+
+    <span id="passwordSpan2" class="badSpawn"></span>
+
+    <button id="createAccountButton" class="button" onclick="createButton()">Enter</button>
+  </div>
+</div>
+</body>
+</html>

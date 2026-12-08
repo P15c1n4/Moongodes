@@ -28,7 +28,7 @@ public class CreateAccountService {
 
     public void checkIfUserExists(String login) {
         if(userRepository.findByLogin(login) != null){
-            throw new CustomIllegalArgumentException("Invalid user name.", HttpStatus.BAD_REQUEST);
+            throw new CustomIllegalArgumentException("Username already taken.", HttpStatus.CONFLICT);
         }
     }
 

@@ -20,7 +20,7 @@ public class UploadApiController {
     private UploadApiService uploadApiService;
 
     @GetMapping("/client")
-    private ResponseEntity<RunSiteModel> upload(@Valid  @RequestParam("run") RunUploadDto runUploadDto){
+    private ResponseEntity<RunSiteModel> uploadFromClient(@Valid  @RequestParam("run") RunUploadDto runUploadDto){
         String jsonString = uploadApiService.toJsonString(runUploadDto.webSafeBase64());
         runService.uploadRunProcess(jsonString);
 
@@ -29,9 +29,15 @@ public class UploadApiController {
 
     @PostMapping("/keygen")
     private ResponseEntity<String> generateKey(HttpServletRequest request) {
-        uploadApiService.keygenProcess(request);
+        String uploadKey = uploadApiService.keygenProcess(request);
 
-        return ResponseEntity.ok().body("key has been updated.");
+        return ResponseEntity.ok().body(uploadKey);
     }
 
+    @PostMapping("/key")
+    private ResponseEntity<String> getKey(HttpServletRequest request) {
+        String uploadKey = uploadApiService.getUploadKeyProcess(request);
+
+        return ResponseEntity.ok().body(uploadKey);
+    }
 }

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página de status das runs">
+    <link rel="icon" type="image/x-icon" href="/IMG/PAGE-ICONS/favoriteIcon.png">
+    <link rel="stylesheet" href="/CSS/status.css">
+    <title>Run Status</title>
+    <script src="/JS/utils.js"></script>
+</head>
+<body>
+<div id="mainDiv" class="flexMainDiv">
+    <div id="divInnerUp" class="flexDivInnerUp">
+        <!--        <div id="logoEye">
+                        <div class="logoEyeDiv">
+                            <div class="logoEyeDivInner"></div>
+                        </div>
+                    </div>
+                    <div id="logoEye2">
+                        <div class="logoEyeDiv">
+                            <div class="logoEyeDivInner"></div>
+                        </div>
+                </div>-->
+        <a href="/">
+            <img src="/IMG/PAGE-IMAGES/site_logo2.png" id="logo" alt="Site Logo">
+        </a>
+        <div id="divInnerUpName" class="flexDivInnerUpName">
+            <img id="imgNpcIcon" src="/IMG/PAGE-ICONS/ermac.png" alt="NPC Icon">
+            <p id="dgName">Shadow Sanguinary (HARD)</p>
+        </div>
+        <p id="runData">01/01/1789</p>
+    </div>
+    <div id="divInnerDown" class="flexDivInnerDown">
+        <div id="divInnerDownLeft" class="flexDivInnerDownLeft">
+            <a href="/account" class="button1 flexButton1" >My Account</a>
+            <a id="logoutButton" onclick="logout()" style="display: none;" class="button1 flexButton1">Logout</a>
+        </div>
+        <div id="divInnerDownRight" class="flexDivInnerDownRight">
+            <div id="divInnerDownRightOne" class="flexDivInnerDownRightOne">
+                <div id="oneTile" class="flexOneTile">
+                    <p>CLASS</p>
+                    <p class="dataInfoLongP">NAME</p>
+                    <p class="dataInfoLongP">DPS</p>
+                    <p class="dataInfoSmallP">CRIT</p>
+                    <p>TOTAL</p>
+                </div>
+                <div id="oneUserData" class="flexOneUserData">
+                    <div>
+                        <img id="imgCharacterIcon" src="/IMG/PAGE-ICONS/ermac.png" alt="Class icon">
+                    </div>
+                    <p id="pCharacterName">ERMAC</p>
+                    <p id="pCharacterDps">000000/Kps</p>
+                    <p id="pCharacterCritical">0%</p>
+                    <p id="pCharacterTotalDamagePercent">0%</p>
+                </div>
+                <div id="oneBuffData" class="flexOneBuffData">
+
+                </div>
+            </div>
+            <div id="divInnerDownRightTwo" class="flexDivInnerDownRightTwo">
+                <P id="twoEnrageText">ENRAGE TIME</P>
+                <div id="twoEnrage">
+                    <div id="twoEnrageBallOut">
+                        <div id="twoEnrageBallInner" class="flexTwoEnrageBallInner">
+                            <img src="/IMG/PAGE-ICONS/enragedIcon.png" alt="Enraged Icon">
+                            <p>0%</p>
+                        </div>
+                    </div>
+
+                </div>
+                <div id="twoBuff" class="flexTwoBuff">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+<script src="/JS/status.js"></script>
+</html>

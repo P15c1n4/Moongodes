@@ -4,7 +4,6 @@ import com.moongodes.site.dtos.CreateAccountDto;
 import com.moongodes.site.dtos.LoginAccountDto;
 import com.moongodes.site.dtos.LoginResponseDTO;
 import com.moongodes.site.entity.UserEntity;
-import com.moongodes.site.repository.UserRepository;
 import com.moongodes.site.security.service.TokenService;
 import com.moongodes.site.service.controller.CreateAccountService;
 import jakarta.validation.Valid;
@@ -23,14 +22,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class AccountApiController {
 
     @Autowired
-    private UserRepository userRepository;
-    @Autowired
     private CreateAccountService createAccountService;
     @Autowired
     private AuthenticationManager authenticationManager;
     @Autowired
     private TokenService tokenService;
-
 
     @PostMapping("/create")
     public ResponseEntity<String> createAcc(@Valid @RequestBody CreateAccountDto createAccountDto){
@@ -41,7 +37,7 @@ public class AccountApiController {
 
     @PostMapping("/login")
     public ResponseEntity<LoginResponseDTO> loginAcc(@RequestBody LoginAccountDto loginAccount){
-        var authToken = new UsernamePasswordAuthenticationToken(loginAccount.userName(), loginAccount.password());
+        var authToken = new UsernamePasswordAuthenticationToken(loginAccount.login(), loginAccount.password());
         var auth = this.authenticationManager.authenticate(authToken);
         var token = tokenService.createToken((UserEntity) auth.getPrincipal());
 

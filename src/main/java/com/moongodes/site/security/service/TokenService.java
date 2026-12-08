@@ -65,4 +65,10 @@ public class TokenService {
         return authHeader.replace("Bearer ", "");
     }
 
+    public String recoverLoginByRequest(HttpServletRequest request){
+        String userToken = recoverToken(request);
+        return validateToken(userToken);
+
+    }
+
 }

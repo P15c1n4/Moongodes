@@ -45,18 +45,32 @@ public class UploadApiService {
         return base64Utils.decodeBase64(base64);
     }
 
-    //KEYGEN
-    public void keygenProcess(HttpServletRequest request){
-        String userToken = tokenService.recoverToken(request);
-        String login = tokenService.validateToken(userToken);
+    //GENERATE UPLOAD KEY
+    public String keygenProcess(HttpServletRequest request){
+        var userEntity = getUserEntityByRequest(request);
+
+        createNewUploadKey(userEntity);
+
+        return userRepository.save(userEntity).getUploadKey();
+    }
+
+    //RECOVERY UPLOAD KEY
+    public String getUploadKeyProcess(HttpServletRequest request){
+        return getUserEntityByRequest(request).getUploadKey();
+    }
+
+    //UTILS
+    private UserEntity getUserEntityByRequest(HttpServletRequest request){
+        String login = tokenService.recoverLoginByRequest(request);
         UserEntity userEntity = userRepository.findByLogin(login);
 
         if(userEntity == null) {
             throw new CustomIllegalArgumentException("User not Found.", HttpStatus.BAD_REQUEST);
         }
 
-        createNewUploadKey(userEntity);
-        userRepository.save(userEntity);
+        return userEntity;
     }
+
+
 
 }

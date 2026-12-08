@@ -28,10 +28,10 @@ public class SearchApiService {
     private RunService runService;
 
     public List<RunSiteModel> recoveryRunsByPage(int page) {
-        Pageable sortedByName = PageRequest.of(page, 10, Sort.by("dataTime").descending());
+        Pageable searchPage = PageRequest.of(page, 10, Sort.by("dataTime").descending());
 
         return toRunSiteModelList(
-                runsRepository.findAll(sortedByName)
+                runsRepository.findAll(searchPage)
         );
     }
 
@@ -45,6 +45,18 @@ public class SearchApiService {
         List<RunSiteModel> runs = new ArrayList<>();
 
         for(RunsEntity i : pages){
+            runs.add(runUploadMapper.toRunSiteModel(i));
+        }
+
+        return runs;
+    }
+
+    public List<RunSiteModel> recoveryRunsByCharacterName(String name, int page){
+        Pageable searchPage = PageRequest.of(page, 10, Sort.by("data_time").descending());
+
+        List<RunSiteModel> runs = new ArrayList<>();
+        List<RunsEntity> runsEntity = runsRepository.recoveryRunsByCharacterName(name, searchPage);
+        for(RunsEntity i : runsEntity){
             runs.add(runUploadMapper.toRunSiteModel(i));
         }
 

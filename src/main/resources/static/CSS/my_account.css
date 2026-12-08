@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap');
+
+*{
+    margin: 0;
+    border: 0;
+    padding: 0;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1em;
+    margin: 0;
+
+    background: linear-gradient(180deg, #66bbff, #DFDFDF);
+    #background-color: rgb(30, 0, 49);
+    background-attachment: fixed;
+    background-repeat: round;
+}
+
+/*==========================================================================
+UTILS
+==========================================================================*/
+.buttonMenu {
+    cursor: pointer;
+    height: 30px;
+    width: 170px;
+    padding: 10px 15px;
+    margin: 20px 10px 0px 10px;
+    border: 2px solid #888888;
+    border-radius: 10px;
+    color: #000;
+    font-size: 1.2em;
+    font-weight: 700;
+    #background-color: rgba(0, 0, 0, 0.80);
+    background-color: #FFF;
+}
+.input {
+    margin-top: 10px;
+    border-radius: 5px;
+    border: 1px solid #000;
+    font-size: 1.2em;
+    width: 300px;
+    height: 30px;
+}
+
+.button {
+    height: 27px;
+    width: 100px;
+    margin: 8px 10px 0px 10px;
+    border: 2px solid #888888;
+    border-radius: 10px;
+    color: #000;
+    font-size: 0.9em;
+    font-weight: 700;
+    #background-color: rgba(0, 0, 0, 0.80);
+    cursor: pointer;
+}
+
+/*==========================================================================
+FLEX BOX CONTEINER
+==========================================================================*/
+.mainDivFlex {
+    display: flex;
+    flex-direction: column;
+}
+
+.menuDivFlex {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.buttonFlex {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.downContentDivFlex {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.abasImageDivFlex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.abasDivFlex {
+    display: flex;
+    flex-direction: row;
+}
+
+.abasContentDivFlex {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+/*==========================================================================
+ELEMENTES BY CLASS
+==========================================================================*/
+
+.abasContentDiv {
+    width: 250px;
+}
+
+.abasDiv {
+    background-color: #FFF;
+    border: 1px solid #000;
+    box-shadow: 2px 2px 5px #000;
+    width: 400px;
+    height: 150px;
+    margin-top: 25px;
+    margin-left: 25px;
+    border-radius: 5px;
+    #animation: shake 0.4s ease-in-out forwards;
+}
+
+.abasImageDiv {
+    background-color: #00bae8;
+    width: 150px;
+    height: 100%;
+    border-right: 1px solid #202020;
+}
+
+.abasImageDiv img {
+    width: 90px;
+}
+
+.badSpan {
+    color: red;
+    margin-bottom: 8px;
+    animation: shake 0.4s ease-in-out forwards;
+}
+
+.abaTitleSpan{
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.buttonIconImg {
+    margin-right: 10px;
+}
+
+/*==========================================================================
+ELEMENTS BY ID
+==========================================================================*/
+#pageTitleSpan{
+    color: #FFF;
+    font-size: 2em;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 20px;
+    margin-left: 10px;
+    text-shadow: 2px 2px 4px #000;
+}
+
+#menuDiv {
+    margin-top: 10px;
+    margin-right: 10px;
+    width: 230px; /*230*/
+    height: calc(100vh - 85px);
+    border-radius: 5px;
+    background-color: #343537;
+    border: 2px solid #FFF;
+}
+
+#dataFildDiv {
+    margin-top: 10px;
+    margin-right: 10px;
+    border-radius: 5px;
+    width: 100%;
+    height: calc(100vh - 85px);
+    background-color: #e5e9ee;
+    border: 2px solid #FFF;
+}
+
+#uploadKeySpan {
+    width: 125px;
+    height: 20px;
+    background-color: #FFF;
+    border: 2px solid #888888;
+    border-radius: 5px;
+    padding-bottom: 5px;
+    padding-left: 5px;
+}
+
+#abaRunVisibilitySpan {
+   text-decoration: underline;
+}
+
+#abaRunVisibilityDiv {
+    background-color: #FFFF40
+}
+/*==========================================================================
+ANIMATIONS
+==========================================================================*/
+@keyframes shake {
+    0% { 
+        transform: translateX(-10px);
+    }
+    20% { 
+        transform: translateX(10px);
+    }
+    40% { 
+        transform: translateX(-10px);
+    }
+    60% { 
+        transform: translateX(10px);
+    }
+    80% { 
+        transform: translateX(-10px);
+    }
+    100% { 
+        transform: translateX(0px);
+    }
+}
+

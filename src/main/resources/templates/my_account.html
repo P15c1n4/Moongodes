@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Account settings">
+    <link rel="icon" type="image/x-icon" href="/IMG/PAGE-ICONS/favoriteIcon.png">
+    <title>My Account</title>
+    <link rel="stylesheet" href="/CSS/my_account.css">
+    <script src="/JS/utils.js"></script>
+</head>
+<body>
+    <div id="mainDiv" class="mainDivFlex">
+        <a href="/" id="pageTitleSpan">MY ACCOUNT</a>
+        <div class="downContentDivFlex">
+            <div id="menuDiv" class="menuDivFlex">
+                <a href="/" class="buttonMenu buttonFlex"><img class="buttonIconImg" src="/IMG/PAGE-ICONS/bookIcon.png" alt="Book Icon">Home</a>
+                <a href="/account/settings" class="buttonMenu buttonFlex"><img class="buttonIconImg" src="/IMG/PAGE-ICONS/gearIcon.png" alt="Gear Icon">Configuration</a>
+            </div>
+            <div id="dataFildDiv">
+                <div class="abasDiv abasDivFlex">
+                    <div class="abasImageDiv abasImageDivFlex">
+                        <img src="/IMG/PAGE-ICONS/keyIcon.png" alt="Key Icon">
+                    </div>
+                    <div class="abasContentDiv abasContentDivFlex">
+                        <span class="abaTitleSpan">Generate Upload Key</span>
+                        <span id="badKeyGenSpan" class="badSpan"></span>
+                        <span id="uploadKeySpan"></span>
+                        <button class="button" onclick="generateNewKey()">New key</button>
+                    </div>
+                </div>
+                
+                <div class="abasDiv abasDivFlex">
+                    <div id="abaRunVisibilityDiv" class="abasImageDiv abasImageDivFlex">
+                        <img src="/IMG/PAGE-ICONS/openEyeIcon.png" alt="Eye Icon">
+                    </div>
+                    <div class="abasContentDiv abasContentDivFlex">
+                        <span class="abaTitleSpan">Runs Visibility</span>
+                        <span id="abaRunVisibilitySpan">PUBLIC</span>
+                        <button class="button" onclick="alert('Available soon.')">Change</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="/JS/my_account.js"></script>
+</html>

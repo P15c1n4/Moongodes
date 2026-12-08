@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap');
+
+*{
+    margin: 0;
+    border: 0;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1em;
+    background-attachment: fixed;
+    background-repeat: round;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, #66bbff, #DFDFDF);
+}
+
+/*==========================================================================
+UTILS
+==========================================================================*/
+.button {
+    cursor: pointer;
+    height: 50px;
+    width: 200px;
+    padding: 10px 20px;
+    border: 2px solid #FFF;
+    border-radius: 25px;
+    color: wheat;
+    font-size: 1.2em;
+    font-weight: 700;
+    background-color: rgba(0, 0, 0, 0.80);
+}
+.input {
+    margin-top: 10px;
+    border-radius: 5px;
+    border: 1px solid #000;
+    font-size: 1.2em;
+    width: 300px;
+    height: 30px;
+}
+
+
+/*==========================================================================
+FLEX BOX CONTEINER
+==========================================================================*/
+.contentFlex {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/*==========================================================================
+ELEMENTES BY CLASS
+==========================================================================*/
+.badSpawn {
+    color: red;
+    animation: shake 0.4s ease-in-out forwards;
+}
+
+/*==========================================================================
+ELEMENTES BY ID
+==========================================================================*/
+#mainDiv {
+    width: 500px;
+    height: 400px;
+    background-color: #EEEEEE;
+    position: fixed;
+    box-shadow: 5px 5px 15px 1px #000;
+    border-radius: 15px;
+    animation: slideIn 1.7s ease-in-out forwards;
+}
+
+#contentDiv {
+    margin-top: 80px;
+    height: 250px;
+}
+
+#createAccountButton {
+    margin-top: 15px;
+}
+
+#titleH2 {
+    margin-bottom: 5px;
+}
+
+/*==========================================================================
+ANIMATIONS
+==========================================================================*/
+@keyframes slideIn {
+    from {
+        left: 0%;
+        opacity: 0;
+    }
+    to {
+        left: 50%;
+        opacity: 1;
+        transform: translateX(-50%);
+    }
+}
+
+
+@keyframes shake {
+    0% {
+        transform: translateX(-10px);
+    }
+    20% {
+        transform: translateX(10px);
+    }
+    40% {
+        transform: translateX(-10px);
+    }
+    60% {
+        transform: translateX(10px);
+    }
+    80% {
+        transform: translateX(-10px);
+    }
+    100% {
+        transform: translateX(0px);
+    }
+}

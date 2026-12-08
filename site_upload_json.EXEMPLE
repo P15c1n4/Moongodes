@@ -1,0 +1,40 @@
+{
+	"upload_key": "TR5qz7VG",
+	"run_duration": 667451,
+	"data_time": 1742056840173,
+	
+	"npc_statistics": {
+		"name": "Nightmare Imperator",
+		"npc_game_id": 49281000,
+		"enrage_time": 242347,
+		"npc_buffs":[
+			{
+				"id": 124880,
+				"time": 660000
+			},
+			{
+				"id": 47550,
+				"time": 7000
+			}
+		]
+	},
+	
+	"char_statistics": {
+		"name": "maicon",
+		"class_id": 6,
+		"damage_ps": 4785,
+		"critical_percent": 57,
+		"damage_total": 10542589,
+		"damage_percent": 36,
+		"char_buffs":[
+			{
+				"id": 140007,
+				"time": 354321
+			},
+			{
+				"id": 7006,
+				"time": 12754
+			}
+		]
+	}
+}

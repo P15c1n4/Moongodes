@@ -1,8 +1,10 @@
 package com.moongodes.site.model.runUpload;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class RunSiteModel {
+    private UUID id;
     private int run_duration;
     private LocalDateTime data_time;
     private NpcModel npc_statistics;
@@ -12,7 +14,8 @@ public class RunSiteModel {
 
     }
 
-    public RunSiteModel(int run_duration, LocalDateTime data_time, NpcModel npc_statistics, CharacterModel char_statistics) {
+    public RunSiteModel(UUID id, int run_duration, LocalDateTime data_time, NpcModel npc_statistics, CharacterModel char_statistics) {
+        this.id = id;
         this.run_duration = run_duration;
         this.data_time = data_time;
         this.npc_statistics = npc_statistics;
@@ -51,5 +54,13 @@ public class RunSiteModel {
 
     public void setChar_statistics(CharacterModel char_statistics) {
         this.char_statistics = char_statistics;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
     }
 }

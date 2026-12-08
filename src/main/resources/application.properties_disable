@@ -1,0 +1,13 @@
+spring.application.name=site
+server.port=8087
+
+server.error.include-stacktrace=never
+server.error.whitelabel.enabled=false
+
+site.security.service.token.key=A5chadehminhafkspika
+
+spring.datasource.driver-class-name=org.mariadb.jdbc.Driver
+spring.datasource.url=jdbc:mariadb://localhost:3306/moongodes2
+spring.datasource.username=root
+spring.datasource.password=
+

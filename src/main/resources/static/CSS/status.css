@@ -15,7 +15,7 @@ body{
     font-size: 1em;
     /*background-color: #b4b4b4;*/
     /*background-image: url("../static/img/backGround.jpg");*/
-    background-image: url("../static/img/backGroun4.jpg");
+    background-image: url("../IMG/PAGE-IMAGES/backGroun4.jpg");
     background-attachment: fixed;
     background-repeat: round;
 }
@@ -23,19 +23,20 @@ body p{
 
 }
 
-/* utils */
-.botao1{
+/* UTILITY CLASSES */
+.button1 {
     width: 185px;
+    height: 35px;
     text-decoration: none;
     background-color: #66bbff;
-    padding: 5px 10px 5px 10px;
-    color: #FFF;
+    padding-top: 5px;
+    color: #fff;
     font-size: 1.3em;
     font-weight: 700;
     border-radius: 5px;
-    border: 0;
     cursor: pointer;
-    margin: 0px 10px 20px 10px;
+    margin: 10px 20px 10px;
+    box-shadow: 4px 4px 15px 1px rgba(0, 0, 0, 0.5);
 }
 
 
@@ -151,10 +152,11 @@ body p{
     justify-content: center;
 }
 
-
-
-
-
+.flexButton1{
+    display: flex;
+    justify-content: center;
+    align-content: center;
+}
 
 /* DIVs IDs*/
 /*divInnerUp*/
@@ -195,11 +197,11 @@ body p{
 #divInnerUpName img{
     width: 40px;
     height: 40px;
-    /*background-color: #000;*/
     border: 3px solid #555;
     border-radius: 10px;
     margin-left: 5px;
     margin-right: 5px;
+    font-size: 0.4em;
 }
 #dgName{
     margin-left: 5px;
@@ -210,7 +212,7 @@ body p{
 
 }
 #runData{
-    margin-left: 245px;
+    margin-left: 175px;
     border: 3px solid #FFF;
     border-radius: 15px;
     padding: 0px 10px;
@@ -275,10 +277,9 @@ body p{
 #oneUserData img{
     width: 45px;
     height: 45px;
-    background-color: #000;
-    /*border: 3px solid #555;*/
     border-radius: 25px;
     margin-top: 5px;
+    background-color: #111;
     border: 3px solid #66bbff;
     box-shadow: 0px 0px 3px 4px rgba(102, 107, 255, 1);
 }
@@ -307,7 +308,6 @@ body p{
 #oneBuffData img{
     width: 40px;
     height: 40px;
-    background-color: #000;
     border: 3px solid #555;
     border-radius: 10px;
     margin-left: 5px;
@@ -400,7 +400,6 @@ body p{
 .twoBuffInfo img{
     width: 40px;
     height: 40px;
-    background-color: #000;
     border: 3px solid #555;
     border-radius: 10px;
     margin-left: 5px;
