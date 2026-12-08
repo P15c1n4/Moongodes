@@ -1,4 +1,4 @@
-# Moongodes
+# Moongodes 2023 discontinued
 Tera log archive.
 Old project (discontinued). Just backup
 
