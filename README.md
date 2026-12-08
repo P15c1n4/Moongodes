@@ -1,6 +1,6 @@
 # Moongodes
 Tera log archive.
-Old project (discontinued). Just beckup
+Old project (discontinued). Just backup
 
 
 
